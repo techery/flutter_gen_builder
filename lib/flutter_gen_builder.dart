@@ -214,9 +214,7 @@ class FlutterGenBuilder implements Builder {
       if (result.exitCode == 0) {
         log.info('✅ Flutter localization files generated successfully');
       } else {
-        log.warning(
-          '⚠️ Flutter gen-l10n completed with warnings: ${result.stderr}',
-        );
+        log.severe('❌ Flutter gen-l10n failed: ${result.stderr}');
       }
     } catch (e) {
       log.warning('Failed to run flutter gen-l10n: $e');
@@ -566,11 +564,6 @@ class FlutterGenBuilder implements Builder {
             log.info('   - New keys: ${newKeys.length}');
           }
         }
-      }
-
-      if (mergedArb.isEmpty) {
-        log.warning('⚠️ No ARB data found for locale $locale');
-        return;
       }
 
       // Update context to indicate merged nature
